@@ -5,14 +5,19 @@ namespace PlayfulTones
     {
     }
 
-    void ComponentResizer::setTransformedBounds (const juce::Rectangle<float>& bounds)
+    void ComponentResizer::setTransformedBounds (const juce::Rectangle<float>& targetBounds)
     {
-        auto compBounds = bounds.getSmallestIntegerContainer();
-        auto transform = getRectTransform (compBounds.toFloat(), bounds);
+        setTransformedBounds (component, targetBounds);
+    }
 
-        component.setTransform (juce::AffineTransform());
-        component.setBounds (compBounds);
-        component.setTransform (transform);
+    void ComponentResizer::setTransformedBounds (juce::Component& componentToResize, const juce::Rectangle<float>& targetBounds)
+    {
+        const auto compBounds = targetBounds.getSmallestIntegerContainer();
+        const auto transform = getRectTransform (compBounds.toFloat(), targetBounds);
+
+        componentToResize.setTransform (juce::AffineTransform());
+        componentToResize.setBounds (compBounds);
+        componentToResize.setTransform (transform);
     }
 
     juce::AffineTransform ComponentResizer::getRectTransform (const juce::Rectangle<float>& source,

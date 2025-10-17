@@ -7,7 +7,9 @@ namespace PlayfulTones
     public:
         ComponentResizer (juce::Component& componentToResize);
 
-        void setTransformedBounds (const juce::Rectangle<float>& bounds);
+        void setTransformedBounds (const juce::Rectangle<float>& targetBounds);
+
+        static void setTransformedBounds (juce::Component& componentToResize, const juce::Rectangle<float>& targetBounds);
 
         static juce::AffineTransform getRectTransform (const juce::Rectangle<float>& source,
             const juce::Rectangle<float>& target);
