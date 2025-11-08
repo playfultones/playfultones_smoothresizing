@@ -5,7 +5,7 @@ version:          1.0.0
 name:             Smooth Resizing
 description:      A module for smooth resizing UI components.
 website:          https://playfultones.com
-license:          GPL-3.0
+license:          MIT
 dependencies:     juce_gui_basics
 END_JUCE_MODULE_DECLARATION
 */
